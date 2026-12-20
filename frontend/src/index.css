@@ -1,0 +1,1272 @@
+
+@import "tailwindcss";
+
+/* ========================================
+   RESUMEAI PRO - GLOBAL DESIGN SYSTEM
+======================================== */
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  color: #172033;
+  background: #f6f7fc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --primary: #5b5ce2;
+  --primary-dark: #4647c8;
+  --secondary: #8b5cf6;
+  --text: #172033;
+  --muted: #7b849b;
+  --border: #e8eaf2;
+  --surface: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  color: white;
+  background: #7777ed;
+}
+
+/* ========================================
+   PAGE LAYOUT
+======================================== */
+
+.ats-page {
+  min-height: 100vh;
+  padding: 34px;
+  background:
+    radial-gradient(circle at 8% 5%, rgba(139, 92, 246, 0.09), transparent 27%),
+    radial-gradient(circle at 95% 20%, rgba(91, 92, 226, 0.08), transparent 25%),
+    #f6f7fc;
+}
+
+.ats-container {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.ats-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 38px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  color: white;
+  font-size: 23px;
+  font-weight: 800;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #6466ed, #9b63f4);
+  box-shadow: 0 8px 20px rgba(91, 92, 226, 0.24);
+}
+
+.brand-name {
+  margin: 0;
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.brand-subtitle {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.topbar-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  color: #16865b;
+  font-size: 12px;
+  font-weight: 700;
+  background: #eaf9f1;
+  border: 1px solid #d2f1df;
+  border-radius: 30px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background: #21bd7a;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(33, 189, 122, 0.12);
+}
+
+/* ========================================
+   HERO SECTION
+======================================== */
+
+.ats-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 42px;
+  margin-bottom: 28px;
+  color: white;
+  border-radius: 25px;
+  background: linear-gradient(115deg, #494bc8 0%, #6962e9 52%, #9865ed 100%);
+  box-shadow: 0 15px 40px rgba(91, 92, 226, 0.18);
+}
+
+.ats-hero::before,
+.ats-hero::after {
+  position: absolute;
+  content: "";
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ats-hero::before {
+  width: 320px;
+  height: 320px;
+  top: -180px;
+  right: 8%;
+}
+
+.ats-hero::after {
+  width: 420px;
+  height: 420px;
+  bottom: -310px;
+  right: -50px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 730px;
+}
+
+.hero-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  margin-bottom: 18px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 30px;
+}
+
+.ats-hero h1 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 43px);
+  font-weight: 850;
+  letter-spacing: -1.7px;
+  line-height: 1.15;
+}
+
+.ats-hero p {
+  max-width: 620px;
+  margin: 15px 0 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* ========================================
+   MAIN GRID AND CARDS
+======================================== */
+
+.ats-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.ats-card {
+  min-width: 0;
+  padding: 27px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 21px;
+  box-shadow: 0 5px 25px rgba(30, 41, 80, 0.045);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.ats-card:hover {
+  box-shadow: 0 12px 32px rgba(30, 41, 80, 0.075);
+}
+
+.card-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 7px;
+}
+
+.heading-icon {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  place-items: center;
+  color: #6465dc;
+  background: #f0efff;
+  border-radius: 13px;
+}
+
+.card-heading h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+
+.card-description {
+  margin: 0 0 23px 56px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ========================================
+   UPLOAD AREA
+======================================== */
+
+.upload-zone {
+  display: flex;
+  min-height: 205px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  text-align: center;
+  background: linear-gradient(145deg, #f8f7ff, #f3f5ff);
+  border: 2px dashed #b8b7f4;
+  border-radius: 17px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.upload-zone:hover,
+.upload-zone.drag-active {
+  background: #eeedff;
+  border-color: #7774e9;
+  transform: translateY(-2px);
+  box-shadow: 0 9px 22px rgba(91, 92, 226, 0.09);
+}
+
+.upload-icon {
+  display: grid;
+  width: 57px;
+  height: 57px;
+  place-items: center;
+  margin-bottom: 13px;
+  color: #6969e4;
+  background: white;
+  border-radius: 17px;
+  box-shadow: 0 5px 16px rgba(91, 92, 226, 0.12);
+}
+
+.upload-zone h3 {
+  margin: 0;
+  color: #34358c;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.upload-zone p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.upload-format {
+  display: inline-block;
+  padding: 6px 11px;
+  margin-top: 15px;
+  color: #6867d6;
+  font-size: 10px;
+  font-weight: 800;
+  background: white;
+  border-radius: 30px;
+}
+
+.file-success {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px;
+  margin-top: 15px;
+  color: #16845c;
+  background: #ecfaf3;
+  border: 1px solid #d4f1e1;
+  border-radius: 12px;
+  animation: fade-up 0.35s ease;
+}
+
+.file-success strong {
+  display: block;
+  overflow: hidden;
+  font-size: 12px;
+  text-overflow: ellipsis;
+}
+
+.file-success span {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  opacity: 0.8;
+}
+
+/* ========================================
+   DIVIDER AND FORM
+======================================== */
+
+.ats-divider {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 24px 0;
+  color: #a0a5b6;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.ats-divider::before,
+.ats-divider::after {
+  height: 1px;
+  flex: 1;
+  content: "";
+  background: #eaebf2;
+}
+
+.field-group {
+  margin-bottom: 19px;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 9px;
+  color: #30384c;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.field-hint {
+  margin: -4px 0 9px;
+  color: #9299ab;
+  font-size: 10px;
+}
+
+.ats-textarea {
+  display: block;
+  width: 100%;
+  min-height: 155px;
+  padding: 15px;
+  color: #30384c;
+  font-size: 12px;
+  line-height: 1.7;
+  background: #fbfbfe;
+  border: 1px solid #e5e7f0;
+  border-radius: 12px;
+  outline: none;
+  resize: vertical;
+  transition: all 0.2s ease;
+}
+
+.ats-textarea:focus {
+  background: white;
+  border-color: #8582eb;
+  box-shadow: 0 0 0 4px rgba(101, 100, 224, 0.09);
+}
+
+.ats-textarea::placeholder {
+  color: #a9afbf;
+}
+
+.ats-textarea.job-description {
+  min-height: 125px;
+}
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.ats-primary-button,
+.ats-secondary-button {
+  display: flex;
+  width: 100%;
+  min-height: 49px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 18px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 800;
+  transition: all 0.22s ease;
+}
+
+.ats-primary-button {
+  color: white;
+  background: linear-gradient(105deg, #5557d7, #8060eb);
+  border: none;
+  box-shadow: 0 7px 16px rgba(91, 92, 226, 0.2);
+}
+
+.ats-primary-button:hover:not(:disabled) {
+  background: linear-gradient(105deg, #4547c4, #7050d8);
+  box-shadow: 0 11px 23px rgba(91, 92, 226, 0.3);
+  transform: translateY(-2px);
+}
+
+.ats-primary-button:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.ats-primary-button:disabled {
+  opacity: 0.55;
+  box-shadow: none;
+}
+
+.ats-secondary-button {
+  margin-top: 11px;
+  color: #656c80;
+  background: white;
+  border: 1px solid #e5e7f0;
+}
+
+.ats-secondary-button:hover {
+  color: #5b5ce2;
+  background: #f7f6ff;
+  border-color: #c9c7f5;
+}
+
+.ats-error {
+  padding: 13px;
+  margin-bottom: 15px;
+  color: #bd3545;
+  font-size: 12px;
+  line-height: 1.6;
+  background: #fff0f1;
+  border: 1px solid #ffdcdf;
+  border-radius: 11px;
+}
+
+/* ========================================
+   REPORT EMPTY STATE
+======================================== */
+
+.report-placeholder {
+  display: flex;
+  min-height: 470px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  text-align: center;
+}
+
+.placeholder-icon {
+  display: grid;
+  width: 92px;
+  height: 92px;
+  place-items: center;
+  color: #7775e7;
+  background: linear-gradient(145deg, #f0efff, #f8f4ff);
+  border-radius: 28px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.report-placeholder h3 {
+  margin: 23px 0 8px;
+  color: #30384c;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.report-placeholder p {
+  max-width: 280px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* ========================================
+   SCORE DASHBOARD
+======================================== */
+
+.report-content {
+  animation: fade-up 0.4s ease;
+}
+
+.score-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 25px;
+  margin-top: 20px;
+  background: linear-gradient(145deg, #f8f8ff, #f5f4ff);
+  border: 1px solid #eeedfc;
+  border-radius: 18px;
+}
+
+.score-caption {
+  margin: 0 0 17px;
+  color: #687087;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.score-ring {
+  position: relative;
+  display: grid;
+  width: 152px;
+  height: 152px;
+  place-items: center;
+}
+
+.score-ring svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform: rotate(-90deg);
+}
+
+.score-ring-bg {
+  fill: none;
+  stroke: #e6e5f2;
+  stroke-width: 10;
+}
+
+.score-ring-progress {
+  fill: none;
+  stroke: url(#scoreGradient);
+  stroke-width: 10;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1.2s ease;
+}
+
+.score-ring-center {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.score-number {
+  color: #5354d3;
+  font-size: 43px;
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+.score-total {
+  margin-top: -3px;
+  color: #8e94a7;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.score-rating {
+  padding: 7px 14px;
+  margin-top: 16px;
+  color: #5a59ca;
+  font-size: 11px;
+  font-weight: 800;
+  background: #eeedff;
+  border-radius: 30px;
+}
+
+.score-note {
+  margin: 14px 0 0;
+  color: #9298a9;
+  font-size: 10px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* ========================================
+   REPORT STATISTICS
+======================================== */
+
+.report-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 17px;
+}
+
+.stat-card {
+  padding: 14px 9px;
+  text-align: center;
+  background: #fbfbfe;
+  border: 1px solid #eceef5;
+  border-radius: 13px;
+  transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+}
+
+.stat-number {
+  display: block;
+  color: #333b51;
+  font-size: 23px;
+  font-weight: 900;
+}
+
+.stat-label {
+  display: block;
+  margin-top: 4px;
+  color: #8b91a3;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* ========================================
+   REPORT SECTIONS
+======================================== */
+
+.report-section {
+  margin-top: 25px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+
+.section-heading h3 {
+  margin: 0;
+  color: #30384c;
+  font-size: 13px;
+  font-weight: 850;
+}
+
+.section-count {
+  padding: 5px 9px;
+  color: #6968d9;
+  font-size: 10px;
+  font-weight: 800;
+  background: #f0efff;
+  border-radius: 20px;
+}
+
+.strength-list {
+  display: grid;
+  gap: 9px;
+}
+
+.strength-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  color: #287e5c;
+  font-size: 11px;
+  line-height: 1.6;
+  background: #f0faf5;
+  border: 1px solid #e0f3e8;
+  border-radius: 11px;
+}
+
+.strength-check {
+  flex-shrink: 0;
+  font-weight: 900;
+}
+
+/* ========================================
+   ISSUE CARDS
+======================================== */
+
+.issue-card {
+  padding: 15px;
+  margin-bottom: 11px;
+  background: white;
+  border: 1px solid #e9eaf1;
+  border-radius: 13px;
+  transition: all 0.2s ease;
+  animation: fade-up 0.35s ease both;
+}
+
+.issue-card:hover {
+  border-color: #cecef3;
+  box-shadow: 0 6px 18px rgba(50, 50, 100, 0.06);
+  transform: translateY(-2px);
+}
+
+.issue-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.issue-title {
+  margin: 0;
+  color: #30384c;
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.severity {
+  flex-shrink: 0;
+  padding: 5px 9px;
+  font-size: 9px;
+  font-weight: 850;
+  border-radius: 20px;
+}
+
+.severity-high {
+  color: #c73f4d;
+  background: #fff0f1;
+}
+
+.severity-medium {
+  color: #b77716;
+  background: #fff6e6;
+}
+
+.severity-low {
+  color: #4e68bd;
+  background: #eef2ff;
+}
+
+.issue-description {
+  margin: 9px 0;
+  color: #7a8295;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.issue-suggestion {
+  padding: 10px;
+  color: #5859bd;
+  font-size: 11px;
+  line-height: 1.7;
+  background: #f5f4ff;
+  border-radius: 9px;
+}
+
+/* ========================================
+   KEYWORD MATCHING
+======================================== */
+
+.keyword-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.keyword-summary span {
+  color: #5c6579;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.keyword-progress {
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  margin-bottom: 17px;
+  background: #eceef5;
+  border-radius: 20px;
+}
+
+.keyword-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #5b5ce2, #9a69ed);
+  border-radius: inherit;
+  transition: width 0.8s ease;
+}
+
+.keyword-group-title {
+  margin: 14px 0 9px;
+  color: #606a80;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.keyword-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.keyword {
+  padding: 6px 10px;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 20px;
+  transition: transform 0.2s ease;
+}
+
+.keyword:hover {
+  transform: translateY(-2px);
+}
+
+.keyword-matched {
+  color: #24835d;
+  background: #eaf8f0;
+}
+
+.keyword-missing {
+  color: #b94a55;
+  background: #fff0f1;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.ats-footer {
+  padding: 25px 10px 5px;
+  color: #969bad;
+  font-size: 10px;
+  text-align: center;
+  line-height: 1.8;
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.spinner {
+  width: 17px;
+  height: 17px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1000px) {
+  .ats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ats-card {
+    padding: 23px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ats-page {
+    padding: 17px 12px;
+  }
+
+  .ats-topbar {
+    margin-bottom: 23px;
+  }
+
+  .brand-name {
+    font-size: 17px;
+  }
+
+  .ats-hero {
+    padding: 27px 22px;
+    border-radius: 19px;
+  }
+
+  .ats-hero h1 {
+    font-size: 29px;
+  }
+
+  .ats-hero p {
+    font-size: 12px;
+  }
+
+  .ats-card {
+    padding: 18px;
+    border-radius: 17px;
+  }
+
+  .card-description {
+    margin-left: 0;
+  }
+
+  .report-stats {
+    gap: 7px;
+  }
+
+  .stat-number {
+    font-size: 19px;
+  }
+
+  .score-ring {
+    width: 135px;
+    height: 135px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Resume PDF and Print Settings */
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .resume-print-area,
+  .resume-print-area * {
+    visibility: visible;
+  }
+
+  .resume-print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100% !important;
+    max-width: none !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+  }
+
+  .resume-print-area img {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* ========================================
+   RESUME PDF SETTINGS
+======================================== */
+
+.resume-pdf {
+  width: 794px;
+  max-width: 100%;
+  margin: 0 auto;
+  background: #ffffff;
+  color: #172033;
+  box-sizing: border-box;
+}
+
+.resume-pdf,
+.resume-pdf * {
+  box-sizing: border-box;
+}
+
+.resume-pdf img {
+  max-width: 100%;
+  object-fit: cover;
+}
+
+.resume-pdf h1,
+.resume-pdf h2,
+.resume-pdf h3 {
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+.resume-pdf p,
+.resume-pdf li {
+  overflow-wrap: break-word;
+}
+
+.resume-pdf section,
+.resume-pdf .resume-section {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.resume-pdf .resume-page-break {
+  page-break-before: always;
+  break-before: page;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .resume-print-area,
+  .resume-print-area * {
+    visibility: visible;
+  }
+
+  .resume-print-area {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    max-width: none !important;
+    box-shadow: none !important;
+  }
+}
+/* ========================================
+   RESUMEAI PRO - GLOBAL DARK MODE
+======================================== */
+
+html.dark {
+  color-scheme: dark;
+
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --border: #374151;
+  --surface: #1f2937;
+}
+
+html.dark body {
+  color: #e5e7eb;
+  background: #111827;
+}
+
+/* Common Tailwind backgrounds */
+html.dark .bg-white {
+  background-color: #1f2937 !important;
+}
+
+html.dark .bg-slate-50,
+html.dark .bg-gray-50 {
+  background-color: #111827 !important;
+}
+
+html.dark .bg-slate-100,
+html.dark .bg-gray-100 {
+  background-color: #273449 !important;
+}
+
+/* Common text colors */
+html.dark .text-slate-900,
+html.dark .text-gray-900 {
+  color: #f9fafb !important;
+}
+
+html.dark .text-slate-800,
+html.dark .text-gray-800 {
+  color: #e5e7eb !important;
+}
+
+html.dark .text-slate-700,
+html.dark .text-gray-700 {
+  color: #d1d5db !important;
+}
+
+html.dark .text-slate-600,
+html.dark .text-gray-600 {
+  color: #cbd5e1 !important;
+}
+
+html.dark .text-slate-500,
+html.dark .text-gray-500 {
+  color: #9ca3af !important;
+}
+
+/* Borders */
+html.dark .border-slate-100,
+html.dark .border-slate-200,
+html.dark .border-gray-100,
+html.dark .border-gray-200 {
+  border-color: #374151 !important;
+}
+
+/* Form fields */
+html.dark input:not([type="checkbox"]):not([type="radio"]),
+html.dark textarea,
+html.dark select {
+  color: #f3f4f6;
+  background-color: #273449;
+  border-color: #4b5563;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #9ca3af;
+}
+
+/* Dropdown options */
+html.dark option {
+  color: #f3f4f6;
+  background-color: #1f2937;
+}
+
+/* ATS page */
+html.dark .ats-page {
+  background:
+    radial-gradient(circle at 8% 5%, rgba(139, 92, 246, 0.12), transparent 27%),
+    radial-gradient(circle at 95% 20%, rgba(91, 92, 226, 0.12), transparent 25%),
+    #111827;
+}
+
+html.dark .ats-card,
+html.dark .issue-card {
+  background-color: #1f2937;
+  border-color: #374151;
+}
+
+html.dark .upload-zone {
+  background: linear-gradient(145deg, #273449, #1f2937);
+  border-color: #6366a1;
+}
+
+html.dark .upload-zone h3,
+html.dark .field-label,
+html.dark .report-placeholder h3,
+html.dark .section-heading h3,
+html.dark .issue-title,
+html.dark .stat-number {
+  color: #e5e7eb;
+}
+
+html.dark .ats-textarea {
+  color: #f3f4f6;
+  background-color: #273449;
+  border-color: #4b5563;
+}
+
+html.dark .ats-textarea:focus {
+  background-color: #273449;
+}
+
+html.dark .ats-secondary-button {
+  color: #d1d5db;
+  background-color: #273449;
+  border-color: #4b5563;
+}
+
+html.dark .score-panel,
+html.dark .stat-card {
+  background: #273449;
+  border-color: #374151;
+}
+
+html.dark .score-ring-bg {
+  stroke: #4b5563;
+}
+
+html.dark .keyword-progress {
+  background: #374151;
+}
+
+html.dark .ats-divider::before,
+html.dark .ats-divider::after {
+  background: #374151;
+}
+
+/* Keep resume PDF readable and white */
+html.dark .resume-pdf,
+html.dark .resume-pdf * {
+  color-scheme: light;
+}
